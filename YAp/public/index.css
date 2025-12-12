@@ -1,0 +1,410 @@
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 0.5rem 1em;
+    color: #5b021e;
+    background-color: #00d3bd;
+    border-radius: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 5px;
+    /*background-color: #cafcfb;*/
+    background-color: #006d77
+}
+
+footer {
+    background-color: #006d77;
+    color: white;
+    text-align: center;
+    padding: 20px;        
+    width: 100%;           
+    position: fixed;       
+    bottom: 0;             
+    left: 0;               
+}
+
+.icon-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* espaço entre os dois ícones da esquerda */
+}   
+
+.icon-right {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* espaço entre os dois ícones da esquerda */
+}   
+
+.icon-left img {
+  width: 30px;
+  height: auto;
+  margin-left: 2px;
+  display: inline-block;
+  transform-origin: center;
+  will-change: transform, filter;
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), filter 300ms ease;
+  background: transparent;
+  outline: none;
+}
+
+/* hover / focus — apenas transformação e leve ajuste de cor, sem sombra nem fundo quadrado */
+.icon-left img:hover,
+.icon-left img:focus {
+  transform: scale(1.12) translateX(-2px) rotate(-4deg);
+  filter: saturate(1.06);
+  cursor: pointer;
+}
+
+/* pulso sutil opcional (use a classe .hover-pulse para ativar) */
+@keyframes subtle-pulse-left {
+  0%   { transform: scale(1) translateX(0) rotate(0); }
+  50%  { transform: scale(1.06) translateX(-3px) rotate(-3deg); }
+  100% { transform: scale(1) translateX(0) rotate(0); }
+}
+
+.icon-left img.hover-pulse {
+  animation: subtle-pulse-left 600ms cubic-bezier(.2,.9,.2,1) 1;
+}
+
+
+.icon-right img {
+  width: 30px;
+  height: auto;
+  margin-left: 800px;
+}
+
+.logotipo img {
+  width: 30px;
+  height: auto;
+  margin-left: 800px;
+}
+
+/* Estilos base e transições suaves */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --accent: #0b84ff;
+  --muted: #6b6b6b;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* Sua regra de ícone já preparada 
+.noturno img {
+  width: 34px;
+  height: auto;
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), filter 300ms ease;
+  transform-origin: center;
+  will-change: transform, filter;
+  background: transparent;
+  outline: none;
+}
+
+/* hover / focus — apenas transformação e leve ajuste de cor, sem sombra nem "quadrado" de fundo 
+.noturno img:hover,
+.noturno img:focus {
+  transform: scale(1.18) rotate(-6deg);
+  filter: saturate(1.08);
+  cursor: pointer;
+}*/
+
+/* pulso sutil opcional */
+@keyframes subtle-pulse {
+  0%   { transform: scale(1) rotate(0deg); }
+  50%  { transform: scale(1.06) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.noturno img.hover-pulse {
+  animation: subtle-pulse 600ms cubic-bezier(.2,.9,.2,1) 1;
+}
+
+
+
+
+
+/*.noturno img {
+  width: 34px;
+  height: auto;
+}*/
+
+
+body{
+    height: 500vh;
+    align-items: center;
+    justify-content: center;
+    background-color: #dcfffb;
+    font-family: "Poppins";
+
+}
+
+nav {
+    display: grid;
+    justify-content: center; /* Centraliza a search bar */
+    align-items: center; /* Alinha a search bar verticalmente */
+    background-color: #0abab5;
+    padding: 10px;
+}
+.search {
+    --padding: 14px;
+
+    width: max-content;
+    display: flex;
+    align-items: center;
+    padding: var(--padding);
+    border-radius: 28px;
+    background: #ffffff;
+    width: 600px;
+    transition: box-shadow 0.25s;
+    transition: background 0.25s;
+}
+
+/* wrapper */
+.search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ícone de pesquisa existente (material icons) */
+.search-icon {
+  color: #6b7280;
+  font-size: 20px;
+  margin-left: 8px;
+  pointer-events: none;
+}
+
+/* input principal */
+.search-input {
+  padding: 10px 44px 10px 38px; /* espaço à direita para o botão do funil e à esquerda para o ícone de search */
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  min-width: 260px;
+  font: 16px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: #fff;
+  color: #0f1720;
+}
+
+/* botão do funil (posição absoluta sobre o lado direito do input) */
+.search-filter {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #475569; /* cor do ícone */
+  cursor: pointer;
+}
+
+/* hover / focus styles */
+.search-filter:hover { background: rgba(11,132,255,0.06); color: #0b84ff; }
+.search-filter:focus { outline: 2px solid #0b84ff; outline-offset: 2px; }
+
+/* adaptações para acessibilidade e pequenos dispositivos */
+.search-filter svg { display: block; }
+@media (max-width: 520px) {
+  .search-input { min-width: 160px; padding-right: 40px; padding-left: 34px; }
+  .search-filter { width: 32px; height: 32px; right: 4px; }
+}
+
+
+
+/*.search:focus-within {
+    background: #f1f1f1;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.75)
+}
+
+.search-input {
+    font-size: 16px;
+    font-family: 'Lexend', sans-serif;
+    color:#000000;
+    margin-left: var(--padding);
+    outline: none;
+    border: none;
+    background: transparent;
+    flex: 1;  
+}*/
+
+/*.my_banner{
+    width: 100%;
+    height:175px;
+    object-fit: cover;
+}
+
+.banner{
+       width: 100%;
+        height:175px;
+        position: relative;
+}
+
+.banner-bottom {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.banner-img {
+  width: 90%; 
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-top: 4px solid #ece8dd;
+  border-radius: 8px; 
+}*/
+
+
+/*.banner-bottom { 
+    width: 100%; height: 200px; position: relative; overflow: hidden; margin-top: 40px; } 
+    .banner-img { width: 100%; height: 100%; object-fit: cover; display: block; border-top: 4px solid #ece8dd; /* opcional: linha de separação  }
+
+
+.slide {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide-wrapper {
+  width: 100%;
+  overflow: hidden; /* ocultar overflow */
+
+
+.slide {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.image-list {
+  display: flex;
+  gap: 18px;
+  animation: scrollLoop 40s linear infinite;
+}
+
+.image-item {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  padding-top: 10px;
+}
+
+/* Loop suave */
+@keyframes scrollLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+
+/* CSS isolado — não altera containers globais (use no arquivo do componente ou inline) 
+.ssdg { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+/*.ssdg__head { margin: 0 0 12px; }
+/*.ssdg__title { margin-left: 480px; font-size: 3rem; font-weight: 700; color: #0f1720;}
+.ssdg__subtitle { margin: 4px 0 0; color: #6b7280; font-size: 0.9rem; }
+
+/* Grid responsivo, mantém o fluxo/layout do site (não mexe em larguras externas) */
+.ssdg__grid {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  flex-wrap: wrap;
+  width: calc(50% - 20px); /* 4 por linha */
+}
+
+/* Card isolado */
+.ssdg__item {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(15,23,32,0.04);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ssdg__item:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(12,18,26,0.08); }
+
+/* Imagem — limitada apenas dentro do card */
+.ssdg__media { padding: 8px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(11,132,255,0.03), rgba(11,132,255,0.01)); }
+.ssdg__media img { max-width: 50%; max-height: 500px; object-fit: contain; display: block; }
+
+/* Informações */
+.ssdg__info { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.ssdg__name { margin: 0; font-size: 0.95rem; font-weight: 600; color: #0f1720; line-height: 1.2; }
+.ssdg__meta { color: #6b7280; font-size: 0.85rem; }
+
+/* Preço e badges */
+.ssdg__price { display:flex; align-items:center; gap:8px; }
+.ssdg__amount { font-weight: 800; color: #0f1720; font-size: 1rem; }
+.ssdg__badge { font-size: 0.72rem; padding: 5px 8px; border-radius: 999px; background: #f3f4f6; color: #6b7280; border: 1px solid rgba(15,23,32,0.03); }
+.ssdg__badge--discount { background: linear-gradient(90deg,#fff7ed,#ffedd5); color: #b45309; font-weight:700; }
+
+/* Extras (parcelas, frete) */
+.ssdg__extras { color: #16a34a; font-weight: 600; font-size: 0.85rem; }
+
+/* Pequenas adaptações para telas menores (sem tocar no container geral) */
+@media (max-width: 520px) {
+  .ssdg__grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .ssdg__media img { max-height: 72px; }
+  .ssdg__title { font-size: 1rem; }
+}
+
+/* desloca todo o grid um pouco para a direita */
+.ssdg__grid {
+  margin-left: 520px; /* ajusta esse valor conforme necessário */
+}
+
+/* alternativa: desloca os próprios cards sem tocar no contêiner pai */
+.ssdg__item {
+  transform: translateX(8px); /* deslocamento visual à direita */
+   transform: translateY(8px); 
+   
+}
+
+/* versão responsiva — reduz deslocamento em telas pequenas */
+@media (max-width: 520px) {
+  .ssdg__grid { margin-left: 6px; }
+  .ssdg__item { transform: translateX(4px); }
+}
+

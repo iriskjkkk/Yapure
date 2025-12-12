@@ -1,0 +1,135 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background-color: #d6f6f6;     
+}
+
+/* Fundo da página */
+body {
+                font-family: "Segoe UI", Roboto, Arial, sans-serif;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                background-color: #dcfffb;
+                height: relative;
+            }
+
+
+            footer {
+                background-color: #006d77;
+                color: white;
+                text-align: center;
+                padding: 20px;        
+                width: 100%;           
+                position: relative;       
+                bottom: 0;             
+                left: 0;               
+ }
+
+/* Header (barra superior) */
+header {
+    background-color: #007c86; /* azul escuro elegante */
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header .icons {
+    display: flex;
+    gap: 20px;
+}
+
+header .icons i {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Container principal */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+/* Título da página */
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #004f56;
+    text-align: center;
+}
+
+/* Card de endereço */
+.endereco-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.endereco-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.endereco-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #007c86;
+}
+
+.endereco-card p {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+/* Link de editar */
+.endereco-card a {
+    color: #007c86;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.endereco-card a:hover {
+    color: #004f56;
+}
+
+/* Limite de endereços */
+.limite {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Botão de adicionar novo endereço */
+.add-endereco-btn {
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #00bfa5;
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.add-endereco-btn:hover {
+    background-color: #007c86;
+}

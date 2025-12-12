@@ -1,0 +1,144 @@
+
+@import './style.css';
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======= ESTILO GERAL ======= */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #7ee2e2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48vw;
+  color: #333;
+}
+
+
+
+/* ======= CONTAINER PRINCIPAL ======= */
+.login-container {
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  text-align: center;
+  animation: fadeIn 0.7s ease;
+}
+
+/* ======= CABEÇALHO (GRADIENTE) ======= */
+.login-container h1 {
+  background: linear-gradient(145deg, #5ad4d4, #7ee2e2);
+  color: #fff;
+  padding: 50px 20px;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  border-radius: 25px 25px 0 0;
+  box-shadow: inset 0 -3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ======= FORMULÁRIO ======= */
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  gap: 15px;
+}
+
+/* ======= LABELS ======= */
+label {
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: -8px;
+}
+
+/* ======= CAMPOS DE TEXTO ======= */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1.5px solid #ccc;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #4ccccc;
+  box-shadow: 0 0 8px rgba(76, 204, 204, 0.3);
+  outline: none;
+}
+
+/* ======= BOTÃO ======= */
+button {
+  background: linear-gradient(135deg, #4dc7c7, #2ebebd);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #34b3b3, #259b9a);
+  transform: scale(1.03);
+}
+
+/* ======= MENSAGEM DE ERRO ======= */
+.alert {
+  width: 85%;
+  margin: 20px auto 0;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+footer {
+    background-color: #046d70;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+/* ======= ANIMAÇÃO ======= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======= RESPONSIVIDADE ======= */
+@media (max-width: 600px) {
+  .login-container {
+    width: 90%;
+  }
+
+  form {
+    padding: 30px 25px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}

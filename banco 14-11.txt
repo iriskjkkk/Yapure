@@ -1,0 +1,244 @@
+DROP database IF EXISTS db_tcc;
+CREATE DATABASE db_tcc;
+
+CREATE TABLE db_tcc.tb_cliente (
+    id_cliente INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    nm_cliente VARCHAR(100) NOT NULL,
+    ds_email VARCHAR(100) NOT NULL,
+    id_senha VARCHAR(255) NOT NULL,
+    nmr_cel VARCHAR(11) NOT NULL,
+    nmr_cpf VARCHAR(14) NOT NULL,
+    dt_cadastro DATE NOT NULL
+);
+
+INSERT INTO db_tcc.tb_cliente
+(nm_cliente, ds_email, id_senha, nmr_cel, nmr_cpf, dt_cadastro)
+VALUES
+('João Silva','joao.silva@email.com','senha123','11912345678','123.456.789-00','2025-01-10'),
+('Maria Oliveira','maria.oliveira@email.com','senha456','21923456789','234.567.890-11','2025-02-05'),
+('Carlos Pereira','carlos.pereira@email.com','senha789','31934567890','345.678.901-22','2025-03-15'),
+('Fernanda Souza','fernanda.souza@email.com','senha321','41945678901','456.789.012-33','2025-04-02'),
+('Lucas Almeida','lucas.almeida@email.com','senha654','51956789012','567.890.123-44','2025-04-20'),
+('Ana Costa','ana.costa@email.com','senha987','61967890123','678.901.234-55','2025-05-01'),
+('Paulo Rocha','paulo.rocha@email.com','senha741','71978901234','789.012.345-66','2025-05-08'),
+('Juliana Martins','juliana.martins@email.com','senha852','81989012345','890.123.456-77','2025-05-12'),
+('Ricardo Lima','ricardo.lima@email.com','senha963','91990123456','901.234.567-88','2025-05-14'),
+('Beatriz Santos','beatriz.santos@email.com','senha159','11901234567','012.345.678-99','2025-05-16');
+
+CREATE TABLE db_tcc.tb_endereco (
+    id_endereco INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_cliente INT NOT NULL,
+    nm_logradouro VARCHAR(250) NOT NULL,
+    id_numero CHAR(10) NOT NULL,
+    ds_complemento VARCHAR(100),
+    nm_bairro VARCHAR(100) NOT NULL,
+    nm_cidade VARCHAR(100) NOT NULL,
+    nm_estado CHAR(2) NOT NULL,
+    nmr_cep CHAR(8) NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES tb_cliente(id_cliente)
+);
+
+INSERT INTO db_tcc.tb_endereco
+(id_cliente, nm_logradouro, id_numero, ds_complemento, nm_bairro, nm_cidade, nm_estado, nmr_cep)
+VALUES
+(1,'Rua das Flores','123','Apto 101','Jardim Primavera','São Paulo','SP','01267'),
+(2,'Avenida Brasil','456','Casa','Centro','Rio de Janeiro','RJ','2201'),
+(3,'Rua do Sol','789','Bloco B, Apto 302','Boa Viagem','Recife','PE','51080'),
+(4,'Travessa das Palmeiras','55','','Vila Nova','Porto Alegre','RS','90430'),
+(5,'Alameda Santos','1200','Conjunto 45','Bela Vista','São Paulo','SP','01300'),
+(6,'Rua XV de Novembro','321','Sala 12','Centro','Curitiba','PR','8000'),
+(7,'Avenida Independência','220','','Jardim América','Goiânia','GO','7400'),
+(8,'Rua Amazonas','88','Fundos','Industrial','Contagem','MG','3210'),
+(9,'Rua Barão do Rio Branco','144','Cobertura','Centro','Joinville','SC','8901'),
+(10,'Estrada Velha','900','Chácara 3','Zona Rural','Campinas','SP','1300');
+
+CREATE TABLE db_tcc.tb_pedido (
+    id_pedido INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_cliente INT NOT NULL,
+    dt_pedido DATE NOT NULL,
+    status_pedido CHAR(1) NOT NULL,
+    vl_total DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES tb_cliente(id_cliente)
+);
+
+INSERT INTO db_tcc.tb_pedido
+(id_cliente, dt_pedido, status_pedido, vl_total)
+VALUES
+(1,'2025-05-10','P',259.90),
+(2,'2025-05-11','C',89.50),
+(3,'2025-05-11','C',0.00),
+(4,'2025-05-12','T',145.75),
+(5,'2025-05-13','C',312.00),
+(6,'2025-05-13','A',49.90),
+(7,'2025-04-14','P',199.99),
+(8,'2025-05-14','C',523.45),
+(9,'2025-05-15','T',72.30),
+(10,'2025-05-15','C',0.00);
+
+CREATE TABLE db_tcc.tb_categoria (
+    id_categoria INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    nm_categoria VARCHAR(15) NOT NULL,
+    vl_quantidade INT NOT NULL,
+    vl_preco_unitario DECIMAL(10,2) NOT NULL
+);
+
+INSERT INTO db_tcc.tb_categoria
+(nm_categoria, vl_quantidade, vl_preco_unitario)
+VALUES
+('Whey Protein',500,159.90),
+('Creatina',300,99.50),
+('BCAA',200,89.90),
+('Vitaminas',100,59.99),
+('PréTreino',250,129.80),
+('PósTreino',150,109.00),
+('Colágeno',150,89.90),
+('Termogênicos',120,75.50);
+
+CREATE TABLE db_tcc.tb_marcas (
+    id_marca INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    nm_marca VARCHAR(100) NOT NULL
+);
+
+INSERT INTO db_tcc.tb_marcas (nm_marca)
+VALUES
+('Growth Supplements'),
+('Max Titanium'),
+('Integralmédica'),
+('Atlhetica Nutrition'),
+('Probiótica'),
+('BigBoom'),
+('Black Skull'),
+('Darkness'),
+('Dark Lab'),
+('Iridium Labs'),
+('Dux Nutrition');
+
+CREATE TABLE db_tcc.tb_produtos (
+    id_produto INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    nm_nome VARCHAR(100) NOT NULL,
+    ds_descricao_produto TEXT,
+    vl_preco DECIMAL(10,2) NOT NULL,
+    vl_peso_kg DECIMAL(10,2) NOT NULL,
+    id_categoria INT NOT NULL,
+    id_marca INT,
+    ds_status CHAR(1) NOT NULL,
+    FOREIGN KEY (id_categoria) REFERENCES tb_categoria(id_categoria),
+    FOREIGN KEY (id_marca) REFERENCES tb_marcas(id_marca)
+);
+
+INSERT INTO db_tcc.tb_produtos
+(nm_nome, ds_descricao_produto, vl_preco, vl_peso_kg, id_categoria, id_marca, ds_status)
+VALUES
+('Whey Protein','Suplemento de proteína concentrada',159.90,1.8,1,1,'d'),
+('Creatina','Creatina para aumento de força.',99.50,0.3,2,2,'d'),
+('BCAA','Aminoácidos essenciais',89.90,0.2,3,3,'e'),
+('Vitamina','Suplemento para aumento da imunidade',59.99,0.1,4,4,'d'),
+('PreTreino','Aumenta a disposição e foco',129.80,0.25,5,5,'d'),
+('PósTreino','Recuperação pós treino',109.00,0.4,6,6,'d'),
+('Aminoácidos','Otimiza síntese proteica',149.90,0.25,7,7,'e'),
+('Proteína Vegetal','Proteína vegetal',179.90,0.6,8,8,'d'),
+('Colágeno','Saúde da pele e articulações',89.90,0.2,3,9,'d'),
+('Termogênico','Acelera metabolismo',75.50,0.15,5,10,'d');
+
+CREATE TABLE db_tcc.tb_entrega (
+    id_entrega INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_pedido INT NOT NULL,
+    id_transportadora INT NOT NULL,
+    cd_rastreamento VARCHAR(10) NOT NULL,
+    status_pedido CHAR(1) NOT NULL,
+    dt_envio TIMESTAMP NOT NULL,
+    dt_entrega TIMESTAMP NOT NULL,
+    FOREIGN KEY (id_pedido) REFERENCES tb_pedido(id_pedido)
+);
+
+INSERT INTO db_tcc.tb_entrega
+(id_pedido, id_transportadora, cd_rastreamento, status_pedido, dt_envio, dt_entrega)
+VALUES
+(1,1,'TRK123456','E','2025-05-12','2025-05-14'),
+(2,2,'TRK654321','C','2025-05-11','2025-05-12'),
+(3,3,'TRK789012','C','2025-05-10','2025-05-10'),
+(4,1,'TRK345678','E','2025-05-12','2025-05-13'),
+(5,4,'TRK567890','C','2025-05-13','2025-05-14'),
+(6,2,'TRK876543','A','2025-05-13','2025-02-05'),
+(7,3,'TRK234567','E','2025-05-14','2025-05-15'),
+(8,4,'TRK987654','C','2025-05-14','2025-05-15'),
+(9,1,'TRK135792','E','2025-05-15','2025-05-20'),
+(10,2,'TRK246801','C','2025-05-15','2025-05-15');
+
+CREATE TABLE db_tcc.tb_itens_pedido (
+    id_itens_pedido INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_pedido INT NOT NULL,
+    id_produto INT NOT NULL,
+    vl_quantidade INT NOT NULL,
+    vl_preco_unitario DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_pedido) REFERENCES tb_pedido(id_pedido),
+    FOREIGN KEY (id_produto) REFERENCES tb_produtos(id_produto)
+);
+
+INSERT INTO db_tcc.tb_itens_pedido
+(id_pedido, id_produto, vl_quantidade, vl_preco_unitario)
+VALUES
+(1,1,2,159.90),
+(2,2,1,99.50),
+(3,3,3,89.90),
+(4,4,1,59.99),
+(5,5,2,129.80),
+(6,6,1,109.00),
+(7,7,4,149.90),
+(8,8,2,179.90),
+(9,9,3,89.90),
+(10,10,1,75.50);
+
+USE db_tcc;
+
+CREATE TABLE tb_carrinho (
+    id_carrinho INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_produto INT NOT NULL,
+    vl_quantidade INT NOT NULL DEFAULT 1,
+    dt_adicionado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_cliente) REFERENCES tb_cliente(id_cliente),
+    FOREIGN KEY (id_produto) REFERENCES tb_produtos(id_produto)
+);
+
+CREATE TABLE tb_favoritos (
+    id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_produto INT NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    FOREIGN KEY (id_cliente) REFERENCES tb_cliente(id_cliente) ON DELETE CASCADE,
+    FOREIGN KEY (id_produto) REFERENCES tb_produtos(id_produto) ON DELETE CASCADE
+);
+
+
+
+
+SELECT USU.id_cliente AS Cliente, USU.nm_cliente AS Nome, USU.ds_email AS EMail, USU.id_senha AS Senha, USU.nmr_cel AS CELL, USU.nmr_cpf AS CPF, USU.dt_cadastro AS Cadastro
+FROM db_tcc.tb_cliente AS USU;
+
+SELECT ITE.id_itens_pedido AS Item_Pedido, ITE.id_produto AS Produto, ITE.vl_quantidade AS Quantidade, ITE.vl_preco_unitario AS Preço_Unitário
+FROM db_tcc.tb_itens_pedido AS ITE;
+
+SELECT ENT.id_entrega AS Entrega, ENT.id_pedido AS Pedido, ENT.id_transportadora AS Transportadora, ENT.cd_rastreamento AS Rastreamento, ENT.status_pedido, ENT.dt_envio, ENT.dt_entrega
+FROM db_tcc.tb_entrega AS ENT;
+
+SELECT PRO.id_produto AS Produto, PRO.nm_nome AS Nome, PRO.ds_descricao_produto AS Descrição_Produto, PRO.vl_preco AS Preço, PRO.vl_peso_kg AS Peso, PRO.id_categoria AS Categoria, PRO.id_marca AS Marca, PRO.ds_status AS Stts
+FROM db_tcc.tb_produtos AS PRO;
+
+USE db_tcc;
+
+SELECT * FROM information_schema.tables WHERE table_schema = 'db_tcc';
+
+DROP TABLE IF EXISTS carrinho_itens;
+
+ALTER TABLE tb_produtos ADD COLUMN imagem_url VARCHAR(255) AFTER ds_status;
+
+insert into tb_cliente (nm_cliente, ds_email, id_senha, nmr_cel, nmr_cpf, dt_cadastro)
+values ('Novo Cliente','novo@email.com','senha123','11999999999','999.999.999-99','2025-11-23');
+
+ALTER TABLE tb_pedido
+ADD COLUMN id_pagamento_mp VARCHAR(50) NULL,
+ADD COLUMN status_pagamento CHAR(1) DEFAULT 'P'; -- P = Pendente, Q = Quitado
+
+DESCRIBE tb_pedido;
